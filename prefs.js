@@ -15,43 +15,37 @@ export default class OsdControlsPreferences extends ExtensionPreferences {
         window.default_width = 620;
         window.default_height = 560;
 
-        window.add(this._addToDesktopPage());
-        window.add(this._notificationPage(settings));
+        // Keep the main feature tabs first. The smaller utility features are
+        // grouped together in the final "Others" tab.
         window.add(this._osdPage(settings));
         window.add(this._macroPage(settings));
         window.add(this._lockKeysPage(settings));
+        window.add(this._othersPage(settings));
     }
 
     _page(title, iconName) {
         return new Adw.PreferencesPage({title: _(title), iconName});
     }
 
-    _addToDesktopPage() {
-        const page = this._page('Add to Desktop', 'desktop-symbolic');
+    _othersPage(settings) {
+        const page = this._page('Others', 'applications-system-symbolic');
 
-        const group = new Adw.PreferencesGroup({
+        const desktopGroup = new Adw.PreferencesGroup({
             title: _('Add to Desktop'),
             description: _('Adds an “Add to Desktop” action to application icon menus in the GNOME overview.'),
         });
 
-        group.add(new Adw.ActionRow({
+        desktopGroup.add(new Adw.ActionRow({
             title: _('Feature'),
             subtitle: _('Right-click an application icon in the overview and choose “Add to Desktop”.'),
         }));
 
-        group.add(new Adw.ActionRow({
+        desktopGroup.add(new Adw.ActionRow({
             title: _('Desktop shortcut'),
             subtitle: _('The selected application .desktop file is copied to your Desktop and marked trusted.'),
         }));
 
-        page.add(group);
-        return page;
-    }
-
-    _notificationPage(settings) {
-        const page = this._page('Notifications', 'preferences-system-notifications-symbolic');
-
-        const group = new Adw.PreferencesGroup({
+        const notificationGroup = new Adw.PreferencesGroup({
             title: _('Notification Banner Position'),
             description: _('Choose where GNOME notification banners appear.'),
         });
@@ -79,8 +73,10 @@ export default class OsdControlsPreferences extends ExtensionPreferences {
             settings.set_int('notification-position', row.selected);
         });
 
-        group.add(row);
-        page.add(group);
+        notificationGroup.add(row);
+
+        page.add(desktopGroup);
+        page.add(notificationGroup);
         return page;
     }
 
