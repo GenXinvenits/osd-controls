@@ -1,0 +1,11 @@
+{
+  "uuid": "osd-controls@dibacii.com",
+  "name": "OSD Controls",
+  "description": "A unified GNOME Shell extension combining Add to Desktop, notification banner positioning, volume OSD numbers, Macro Key Launcher, and Lock Keys controls.",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.osd-controls",
+  "gettext-domain": "osd-controls@dibacii.com",
+  "version": 1
+}

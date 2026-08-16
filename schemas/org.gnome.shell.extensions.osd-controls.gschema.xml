@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="osd-controls@dibacii.com">
+  <schema id="org.gnome.shell.extensions.osd-controls" path="/org/gnome/shell/extensions/osd-controls/">
+
+    <key name="notification-position" type="i">
+      <range min="0" max="8"/>
+      <default>0</default>
+      <summary>Notification banner position</summary>
+      <description>Right bottom, right center, right upper, middle bottom, middle center, middle upper, left bottom, left center, or left upper.</description>
+    </key>
+
+    <key name="osd-number-position" type="s">
+      <default>"left"</default>
+      <summary>OSD number position</summary>
+      <description>Position of the volume percentage in the OSD.</description>
+    </key>
+
+    <key name="osd-icon-position" type="s">
+      <default>"hidden"</default>
+      <summary>OSD icon position</summary>
+      <description>Position of the volume icon in the OSD.</description>
+    </key>
+
+    <key name="osd-adapt-panel-menu" type="b">
+      <default>false</default>
+      <summary>Adapt panel menu slider</summary>
+      <description>Also adapt the Quick Settings audio volume sliders.</description>
+    </key>
+
+    <key name="macro-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Macro Key</summary>
+      <description>Enable the Macro Key launcher.</description>
+    </key>
+
+    <key name="macro-application-id" type="s">
+      <default>""</default>
+      <summary>Macro Key application</summary>
+      <description>Desktop application ID launched by the Macro Key.</description>
+    </key>
+
+    <key name="macro-command" type="s">
+      <default>""</default>
+      <summary>Macro Key command</summary>
+      <description>Command or script launched by the Macro Key.</description>
+    </key>
+
+    <key name="macro-keybinding" type="as">
+      <default>['XF86Assistant']</default>
+      <summary>Macro Key binding</summary>
+      <description>Physical Macro Key used by the launcher.</description>
+    </key>
+
+    <key name="capslock-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Caps Lock indicator</summary>
+      <description>Enable the Caps Lock indicator and notifications.</description>
+    </key>
+
+    <key name="capslock-notification" type="s">
+      <default>"osd"</default>
+      <summary>Caps Lock notification style</summary>
+      <description>off, compact, or osd.</description>
+    </key>
+
+    <key name="capslock-indicator" type="s">
+      <default>"always"</default>
+      <summary>Caps Lock indicator display mode</summary>
+      <description>never, when-active, or always.</description>
+    </key>
+
+    <key name="numlock-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Num Lock indicator</summary>
+      <description>Enable the Num Lock indicator and notifications.</description>
+    </key>
+
+    <key name="numlock-notification" type="s">
+      <default>"osd"</default>
+      <summary>Num Lock notification style</summary>
+      <description>off, compact, or osd.</description>
+    </key>
+
+    <key name="numlock-indicator" type="s">
+      <default>"always"</default>
+      <summary>Num Lock indicator display mode</summary>
+      <description>never, when-active, or always.</description>
+    </key>
+
+  </schema>
+</schemalist>
